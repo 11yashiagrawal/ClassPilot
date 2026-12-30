@@ -26,5 +26,20 @@ export default tseslint.config(
       'core holds plain rules and types, so it must not depend on a framework or database.',
     ),
   },
+  {
+    files: ['apps/api/**', 'apps/worker/**', 'packages/**'],
+    ignores: ['packages/config/src/load-config.ts'],
+    rules: {
+      'no-restricted-properties': [
+        'error',
+        {
+          object: 'process',
+          property: 'env',
+          message:
+            'Use loadConfigOrExit() from @classpilot/config, so every setting is checked at start-up.',
+        },
+      ],
+    },
+  },
   prettier,
 );

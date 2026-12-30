@@ -1,8 +1,9 @@
+import { loadConfigOrExit } from '@classpilot/config';
 import { createApp } from './app.js';
 
-const port = Number(process.env.API_PORT ?? 4000);
+const { apiPort } = loadConfigOrExit();
 
-createApp().listen(port, (error) => {
+createApp().listen(apiPort, (error) => {
   if (error) throw error;
-  console.log(`API listening on http://localhost:${port}`);
+  console.log(`API listening on http://localhost:${apiPort}`);
 });

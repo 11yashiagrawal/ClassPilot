@@ -8,8 +8,11 @@
   },
   "scripts": {
     "dev": "pnpm build:shared && pnpm -r --parallel dev",
+    "services:up": "docker compose up -d --wait",
+    "services:down": "docker compose down",
+    "check:services": "pnpm build:shared && pnpm --filter @classpilot/api check:services",
     "build": "tsc -b && pnpm --filter @classpilot/web build",
-    "build:shared": "tsc -b packages/core",
+    "build:shared": "tsc -b packages/core packages/config",
     "typecheck": "tsc -b && pnpm --filter @classpilot/web typecheck",
     "lint": "eslint .",
     "format": "prettier --write .",

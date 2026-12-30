@@ -1,0 +1,35 @@
+# Services for local development only.
+services:
+  redis:
+    image: redis:8.12-alpine
+    # Nothing is saved to disk, like the free plan we deploy to, so losing Redis is always tested.
+    # noeviction: when memory is full, refuse new data instead of silently deleting waiting jobs.
+    command: redis-server --save "" --appendonly no --maxmemory 64mb --maxmemory-policy noeviction
+    ports:
+      - '127.0.0.1:6379:6379'
+    healthcheck:
+      test: ['CMD', 'redis-cli', 'ping']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+  # Optional, for a computer without PostgreSQL: docker compose --profile postgres up -d --wait
+  postgres:
+    image: postgres:15-alpine
+    profiles: [postgres]
+    environment:
+      POSTGRES_USER: classpilot
+      POSTGRES_PASSWORD: classpilot
+      POSTGRES_DB: classpilot
+    ports:
+      - '127.0.0.1:5432:5432'
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD', 'pg_isready', '-U', 'classpilot']
+      interval: 5s
+      timeout: 3s
+      retries: 5
+
+volumes:
+  postgres-data:
