@@ -4,7 +4,7 @@ import { z } from 'zod';
 const environmentSchema = z.object({
   API_PORT: z.coerce.number().int().min(1).max(65535).default(4000),
   DATABASE_URL: z.url({
-    // protocol: /^postgres(ql)?$/,
+    protocol: /^postgres(ql)?$/,
     error: 'must be a PostgreSQL address, such as postgresql://user:password@host:5432/database',
   }),
   REDIS_URL: z.url({
