@@ -1,0 +1,13 @@
+{
+  "name": "@classpilot/worker",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=../../.env src/main.ts",
+    "start": "node dist/main.js"
+  },
+  "dependencies": {
+    "@classpilot/core": "workspace:*"
+  }
+}
